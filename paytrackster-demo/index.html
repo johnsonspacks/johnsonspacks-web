@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayTrackster – prototipo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--obra:#0A5C36;--obra2:#D7EADF;--plano:#1D2840;--papel:#EEF2F5;--blanco:#fff;--senal:#F2B705;--tinta:#1A1D21;--gris:#5A6472;--linea:#C9D2DB;--alerta:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;background:#d9e0e6;color:var(--tinta)}
+:focus-visible{outline:3px solid var(--senal);outline-offset:2px}
+.marco{max-width:420px;min-height:100dvh;margin:0 auto;background:var(--papel);display:flex;flex-direction:column;position:relative}
+@media(min-width:600px){.marco{min-height:860px;margin:24px auto;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,40,64,.5)}}
+.aviso-proto{background:var(--senal);color:var(--plano);font-size:.78rem;font-weight:700;text-align:center;padding:.35rem}
+header{background:var(--plano);color:#fff;padding:1rem 1rem .9rem;display:flex;align-items:center;gap:.6rem}
+header h1{margin:0;font-size:1.2rem;font-variation-settings:"wdth" 115;font-weight:800;flex:1}
+header select,header button{font:inherit;font-size:.85rem;border-radius:.4rem;border:1px solid #4a5675;background:#2b3756;color:#fff;padding:.3rem .45rem}
+.roles{display:flex;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.roles button{flex:1;font:inherit;font-weight:700;border:0;background:none;padding:.7rem .3rem;color:var(--gris);border-bottom:3px solid transparent;cursor:pointer}
+.roles button[aria-pressed="true"]{color:var(--obra);border-bottom-color:var(--obra)}
+main{flex:1;padding:1rem;overflow-y:auto}
+.vista{display:none}.vista.activa{display:block}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:.8rem;padding:1rem;margin-bottom:.9rem}
+.tarjeta h2{margin:0 0 .6rem;font-size:1rem;color:var(--plano)}
+.estado{display:flex;align-items:center;gap:.8rem}
+.punto{width:16px;height:16px;border-radius:50%;background:var(--gris);flex:none}
+.punto.dentro{background:var(--obra);box-shadow:0 0 0 6px var(--obra2)}
+.estado strong{font-size:1.15rem}
+.grande{font-size:2.6rem;font-weight:800;font-variation-settings:"wdth" 120;color:var(--plano);line-height:1}
+.chica{color:var(--gris);font-size:.9rem}
+.fila{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--papel)}
+.fila:last-child{border-bottom:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.75rem 1rem;cursor:pointer;width:100%}
+.btn.prin{background:var(--obra);color:#fff}
+.btn.seg{background:var(--papel);color:var(--plano);border:1px solid var(--linea)}
+.btn.peq{width:auto;padding:.4rem .7rem;font-size:.85rem}
+.btn+.btn{margin-top:.5rem}
+.sim{border:2px dashed var(--senal);background:#fffbea}
+.sim p{margin:.2rem 0 .7rem;font-size:.85rem;color:var(--gris)}
+.sim .par{display:flex;gap:.5rem}.sim .par .btn{margin:0}
+label{display:block;font-weight:600;font-size:.9rem;margin:.6rem 0 .25rem}
+input,select.campo,textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--linea);border-radius:.45rem;background:#fff}
+.chip{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem}
+.chip.ok{background:var(--obra2);color:var(--obra)}.chip.pend{background:#FFF1C2;color:#7a5b00}.chip.no{background:#F9DEDC;color:var(--alerta)}.chip.fuera{background:var(--papel);color:var(--gris)}
+.mapa{position:relative;height:190px;border-radius:.6rem;overflow:hidden;background:repeating-linear-gradient(0deg,#e7ecef 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#e7ecef 0 1px,transparent 1px 28px),#f6f8f9;border:1px solid var(--linea)}
+.mapa .radio{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(10,92,54,.12);border:2px solid var(--obra)}
+.mapa .centro{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:var(--plano)}
+.mapa .trab{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--senal);color:var(--plano);font-size:.7rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--papel)}
+th{color:var(--gris);font-weight:600}
+td.n,th.n{text-align:right}
+.toast{position:absolute;left:12px;right:12px;top:12px;background:var(--plano);color:#fff;border-radius:.8rem;padding:.8rem 1rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .35s ease;z-index:9;display:flex;gap:.7rem;align-items:flex-start}
+.toast.ver{transform:translateY(0)}
+.toast .ico{width:30px;height:30px;border-radius:8px;background:var(--obra);display:grid;place-items:center;font-weight:800;flex:none}
+.toast small{display:block;color:#C8D0DC}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem}
+.kpis .tarjeta{margin:0}
+.kpis .grande{font-size:1.8rem}
+nav.sub{display:flex;gap:.4rem;margin-bottom:.8rem;overflow-x:auto}
+nav.sub button{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--linea);background:#fff;border-radius:2rem;padding:.35rem .8rem;color:var(--plano);white-space:nowrap;cursor:pointer}
+nav.sub button[aria-pressed="true"]{background:var(--plano);color:#fff;border-color:var(--plano)}
+.panel{display:none}.panel.activa{display:block}
+</style>
+</head>
+<body>
+<div class="marco">
+  <div class="aviso-proto" data-t="proto"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><div class="ico">✓</div><div><strong id="toastT"></strong><small id="toastS"></small></div></div>
+  <header>
+    <h1>PayTrackster</h1>
+    <select id="idioma" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option></select>
+  </header>
+  <div class="roles" role="group" aria-label="Rol">
+    <button data-rol="trab" aria-pressed="true" data-t="r_trab"></button>
+    <button data-rol="sup" aria-pressed="false" data-t="r_sup"></button>
+    <button data-rol="admin" aria-pressed="false" data-t="r_admin"></button>
+  </div>
+  <main>
+
+  <!-- TRABAJADOR -->
+  <section class="vista activa" id="v-trab">
+    <div class="tarjeta">
+      <div class="estado"><span class="punto" id="tPunto"></span><div><strong id="tEstado"></strong><div class="chica" id="tObra"></div></div></div>
+    </div>
+    <div class="tarjeta sim">
+      <h2 data-t="sim_t"></h2><p data-t="sim_p"></p>
+      <div class="par"><button class="btn prin" id="simEntrar" data-t="sim_in"></button><button class="btn seg" id="simSalir" data-t="sim_out"></button></div>
+    </div>
+    <div class="tarjeta">
+      <h2 data-t="hoy"></h2>
+      <div class="grande" id="tHoy">0 h 00 min</div>
+      <div class="chica" id="tHoyDet"></div>
+    </div>
+    <div class="tarjeta">
+      <h2><span data-t="periodo"></span> <span class="chica" data-t="quincenal"></span></h2>
+      <div class="fila"><span data-t="semana"></span><strong id="tSemana"></strong></div>
+      <div class="fila"><span data-t="periodo_tot"></span><strong id="tPeriodo"></strong></div>
+      <div class="fila"><span data-t="extra"></span><strong id="tExtra"></strong></div>
+    </div>
+    <div class="tarjeta">
+      <h2 data-t="vac"></h2>
+      <div class="fila"><span data-t="vac_saldo"></span><strong>6.5 <span data-t="dias"></span></strong></div>
+      <div id="tSolicitudes"></div>
+      <label for="fIni" data-t="desde"></label><input type="date" id="fIni">
+      <label for="fFin" data-t="hasta"></label><input type="date" id="fFin">
+      <label for="fTipo" data-t="tipo"></label>
+      <select class="campo" id="fTipo"><option value="vac" data-t="t_vac"></option><option value="enf" data-t="t_enf"></option><option value="per" data-t="t_per"></option></select>
+      <div style="margin-top:.8rem"><button class="btn prin" id="pedir" data-t="pedir"></button></div>
+    </div>
+  </section>
+
+  <!-- SUPERVISOR -->
+  <section class="vista" id="v-sup">
+    <div class="tarjeta">
+      <h2 id="sObraNom">Obra Main St.</h2>
+      <div class="mapa" aria-label="Mapa de la obra"><div class="radio"></div><div class="centro"></div><div id="sPines"></div></div>
+      <div class="chica" style="margin:.5rem 0" data-t="radio_txt"></div>
+      <button class="btn prin" id="abrirObra"></button>
+    </div>
+    <div class="tarjeta">
+      <h2 data-t="cuadrilla"></h2>
+      <div id="sLista"></div>
+    </div>
+    <div class="tarjeta">
+      <h2 data-t="manual"></h2>
+      <label for="mTrab" data-t="trabajador"></label><select class="campo" id="mTrab"></select>
+      <label for="mMot" data-t="motivo"></label><input id="mMot">
+      <div style="margin-top:.8rem"><button class="btn seg" id="mBtn" data-t="manual_btn"></button></div>
+    </div>
+  </section>
+
+  <!-- DUEÑO -->
+  <section class="vista" id="v-admin">
+    <nav class="sub" aria-label="Secciones">
+      <button data-p="resumen" aria-pressed="true" data-t="p_res"></button>
+      <button data-p="aprob" aria-pressed="false" data-t="p_apr"></button>
+      <button data-p="reporte" aria-pressed="false" data-t="p_rep"></button>
+    </nav>
+    <div class="panel activa" id="p-resumen">
+      <div class="kpis">
+        <div class="tarjeta"><div class="chica" data-t="k_hoy"></div><div class="grande" id="kHoy"></div></div>
+        <div class="tarjeta"><div class="chica" data-t="k_sem"></div><div class="grande">312</div></div>
+        <div class="tarjeta"><div class="chica" data-t="k_ext"></div><div class="grande">14.5</div></div>
+        <div class="tarjeta"><div class="chica" data-t="k_bruto"></div><div class="grande">$6,940</div></div>
+      </div>
+      <div class="tarjeta"><h2 data-t="alertas"></h2>
+        <div class="fila"><span>Luis Ramos</span><span class="chip pend" data-t="al_gps"></span></div>
+        <div class="fila"><span>Pedro Díaz</span><span class="chip pend" data-t="al_ext"></span></div>
+      </div>
+    </div>
+    <div class="panel" id="p-aprob">
+      <div class="tarjeta"><h2 data-t="sol_tl"></h2><div id="aSol"></div></div>
+      <div class="tarjeta"><h2 data-t="obras_pend"></h2>
+        <div class="fila"><div><strong>Obra Six Forks Rd</strong><div class="chica" data-t="prop_por"></div></div><span><button class="btn prin peq" data-t="aprobar"></button></span></div>
+      </div>
+    </div>
+    <div class="panel" id="p-reporte">
+      <div class="tarjeta"><h2 data-t="rep_t"></h2>
+        <table><thead><tr><th data-t="trabajador"></th><th class="n" data-t="h_reg"></th><th class="n" data-t="h_ext"></th><th class="n" data-t="bruto"></th></tr></thead><tbody id="rTab"></tbody></table>
+        <p class="chica" data-t="rep_nota"></p>
+        <button class="btn seg" id="csv" data-t="exportar"></button>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<script>
+const T = {
+ es:{proto:"PROTOTIPO · datos de ejemplo",r_trab:"Trabajador",r_sup:"Supervisor",r_admin:"Dueño",dentro:"Dentro de la obra",fuera:"Fuera de la obra",
+  sim_t:"Simulador (solo prototipo)",sim_p:"En la app real esto pasa solo, con el GPS del celular.",sim_in:"Entrar al radio",sim_out:"Salir del radio",
+  hoy:"Hoy",periodo:"Periodo de pago",quincenal:"(quincenal)",semana:"Esta semana",periodo_tot:"Total del periodo",extra:"Tiempo extra",
+  vac:"Vacaciones y tiempo libre",vac_saldo:"Saldo disponible",dias:"días",desde:"Desde",hasta:"Hasta",tipo:"Tipo",t_vac:"Vacaciones",t_enf:"Enfermedad",t_per:"Personal",pedir:"Pedir tiempo libre",
+  n_in:"Entrada registrada",n_out:"Salida registrada",n_req:"Solicitud enviada",n_ok:"Solicitud aprobada",
+  radio_txt:"Radio: 150 m alrededor de tu ubicación al abrir la obra.",abrir:"Abrir obra",cerrar:"Cerrar obra",cuadrilla:"Cuadrilla en vivo",
+  manual:"Ponche manual",trabajador:"Trabajador",motivo:"Motivo (obligatorio)",manual_btn:"Registrar entrada manual",n_man:"Ponche manual registrado",falta_mot:"Escribe el motivo",
+  desde_h:"desde",p_res:"Resumen",p_apr:"Aprobaciones",p_rep:"Reporte",k_hoy:"En obra ahora",k_sem:"Horas semana",k_ext:"Horas extra",k_bruto:"Pago bruto periodo",
+  alertas:"Alertas",al_gps:"GPS impreciso",al_ext:"Pasa 40 h",sol_tl:"Solicitudes de tiempo libre",obras_pend:"Obras propuestas",prop_por:"Propuesta por: Marta (supervisora)",
+  aprobar:"Aprobar",rechazar:"Rechazar",rep_t:"Periodo 15–28 dic",h_reg:"Reg.",h_ext:"Extra",bruto:"Bruto",rep_nota:"Pago bruto. Los impuestos llegan en la versión 2 (estimados, revisar con su contador).",exportar:"Exportar a Excel (CSV)",
+  pend:"Pendiente",aprobada:"Aprobada",min:"min"},
+ en:{proto:"PROTOTYPE · sample data",r_trab:"Worker",r_sup:"Supervisor",r_admin:"Owner",dentro:"On the job site",fuera:"Off site",
+  sim_t:"Simulator (prototype only)",sim_p:"In the real app this happens automatically with the phone's GPS.",sim_in:"Enter the radius",sim_out:"Leave the radius",
+  hoy:"Today",periodo:"Pay period",quincenal:"(biweekly)",semana:"This week",periodo_tot:"Period total",extra:"Overtime",
+  vac:"Vacation and time off",vac_saldo:"Available balance",dias:"days",desde:"From",hasta:"To",tipo:"Type",t_vac:"Vacation",t_enf:"Sick",t_per:"Personal",pedir:"Request time off",
+  n_in:"Clock-in recorded",n_out:"Clock-out recorded",n_req:"Request sent",n_ok:"Request approved",
+  radio_txt:"Radius: 150 m around your location when you open the site.",abrir:"Open job site",cerrar:"Close job site",cuadrilla:"Crew right now",
+  manual:"Manual punch",trabajador:"Worker",motivo:"Reason (required)",manual_btn:"Record manual clock-in",n_man:"Manual punch recorded",falta_mot:"Enter a reason",
+  desde_h:"since",p_res:"Summary",p_apr:"Approvals",p_rep:"Report",k_hoy:"On site now",k_sem:"Hours this week",k_ext:"Overtime hours",k_bruto:"Gross pay, period",
+  alertas:"Alerts",al_gps:"Weak GPS",al_ext:"Over 40 h",sol_tl:"Time-off requests",obras_pend:"Proposed job sites",prop_por:"Proposed by: Marta (supervisor)",
+  aprobar:"Approve",rechazar:"Reject",rep_t:"Period Dec 15–28",h_reg:"Reg.",h_ext:"OT",bruto:"Gross",rep_nota:"Gross pay. Taxes come in version 2 (estimates, review with your accountant).",exportar:"Export to Excel (CSV)",
+  pend:"Pending",aprobada:"Approved",min:"min"}
+};
+let L = (navigator.language||"es").toLowerCase().startsWith("en") ? "en" : "es";
+const t = k => T[L][k] ?? k;
+const $ = s => document.querySelector(s);
+const cuadrilla = [
+  {n:"Carlos Méndez",i:"CM",dentro:true,desde:"6:58",tarifa:24,reg:76,ext:4},
+  {n:"Luis Ramos",i:"LR",dentro:true,desde:"7:04",tarifa:22,reg:72,ext:0},
+  {n:"Pedro Díaz",i:"PD",dentro:true,desde:"7:10",tarifa:21,reg:80,ext:6.5},
+  {n:"José Torres",i:"JT",dentro:false,desde:"",tarifa:20,reg:64,ext:0},
+  {n:"Ana Castillo",i:"AC",dentro:false,desde:"",tarifa:23,reg:70,ext:4}
+];
+const solicitudes = [{n:"José Torres",f:"Jan 2–3, 2027",tipo:"t_vac",estado:"pend"}];
+let yo = {dentro:false, entrada:null, acumMin:0}, obraAbierta = true, timer = null;
+
+function toast(titulo, sub){ $("#toastT").textContent = titulo; $("#toastS").textContent = sub; const el = $("#toast"); el.classList.add("ver"); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("ver"), 3200); }
+const hora = d => d.toLocaleTimeString(L==="es"?"es-US":"en-US",{hour:"numeric",minute:"2-digit"});
+const fmtMin = m => `${Math.floor(m/60)} h ${String(Math.round(m%60)).padStart(2,"0")} ${t("min")}`;
+
+function pintarTrab(){
+  $("#tPunto").classList.toggle("dentro", yo.dentro);
+  $("#tEstado").textContent = yo.dentro ? t("dentro") : t("fuera");
+  $("#tObra").textContent = yo.dentro ? `Obra Main St. · ${t("desde_h")} ${hora(yo.entrada)}` : "Obra Main St.";
+  const vivo = yo.dentro ? (Date.now()-yo.entrada)/60000 : 0;
+  const hoyMin = yo.acumMin + vivo;
+  $("#tHoy").textContent = fmtMin(hoyMin);
+  $("#tHoyDet").textContent = yo.dentro ? `${t("n_in")} ${hora(yo.entrada)}` : "";
+  const sem = 31.5*60 + hoyMin, per = 71.5*60 + hoyMin;
+  $("#tSemana").textContent = fmtMin(sem);
+  $("#tPeriodo").textContent = fmtMin(per);
+  $("#tExtra").textContent = fmtMin(Math.max(0, sem-40*60));
+  $("#tSolicitudes").innerHTML = solicitudes.filter(s=>s.n==="Carlos Méndez").map(s=>`<div class="fila"><span>${s.f}</span><span class="chip ${s.estado==="ok"?"ok":"pend"}">${s.estado==="ok"?t("aprobada"):t("pend")}</span></div>`).join("");
+}
+function pintarSup(){
+  $("#abrirObra").textContent = obraAbierta ? t("cerrar") : t("abrir");
+  const lista = [{n:"Carlos Méndez",i:"CM",dentro:yo.dentro,desde:yo.entrada?hora(yo.entrada):""}, ...cuadrilla.slice(1)];
+  $("#sLista").innerHTML = lista.map(p=>`<div class="fila"><span>${p.n}</span><span class="chip ${p.dentro?"ok":"fuera"}">${p.dentro?`${t("desde_h")} ${p.desde}`:t("fuera")}</span></div>`).join("");
+  const pos = [[40,30],[62,58],[48,70],[85,15],[10,80]];
+  $("#sPines").innerHTML = lista.map((p,k)=> (p.dentro||k>2) ? `<div class="trab" style="left:${p.dentro?pos[k][0]:pos[k][0]}%;top:${pos[k][1]}%;opacity:${p.dentro?1:.45}">${p.i}</div>` : "").join("");
+  $("#mTrab").innerHTML = cuadrilla.filter(p=>!p.dentro).map(p=>`<option>${p.n}</option>`).join("");
+  $("#mMot").placeholder = L==="es" ? "Ej.: su celular se quedó sin batería" : "E.g.: phone battery died";
+}
+function pintarAdmin(){
+  $("#kHoy").textContent = cuadrilla.filter(p=>p.dentro).length + (yo.dentro?0:0);
+  $("#aSol").innerHTML = solicitudes.map((s,k)=>`<div class="fila"><div><strong>${s.n}</strong><div class="chica">${t(s.tipo)} · ${s.f}</div></div>${s.estado==="pend"?`<span><button class="btn prin peq" data-ap="${k}">${t("aprobar")}</button></span>`:`<span class="chip ok">${t("aprobada")}</span>`}</div>`).join("");
+  document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=()=>{ solicitudes[b.dataset.ap].estado="ok"; toast(t("n_ok"), solicitudes[b.dataset.ap].n); pintarTodo(); });
+  $("#rTab").innerHTML = cuadrilla.map(p=>`<tr><td>${p.n}</td><td class="n">${p.reg}</td><td class="n">${p.ext}</td><td class="n">$${(p.reg*p.tarifa+p.ext*p.tarifa*1.5).toLocaleString("en-US",{maximumFractionDigits:0})}</td></tr>`).join("");
+}
+function pintarTodo(){
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent = t(el.dataset.t));
+  pintarTrab(); pintarSup(); pintarAdmin();
+}
+$("#simEntrar").onclick = ()=>{ if(yo.dentro) return; yo.dentro = true; yo.entrada = new Date(); cuadrilla[0].dentro = true; toast(t("n_in")+" "+hora(yo.entrada), "Obra Main St."); pintarTodo(); };
+$("#simSalir").onclick = ()=>{ if(!yo.dentro) return; const m=(Date.now()-yo.entrada)/60000; yo.acumMin += m; yo.dentro=false; cuadrilla[0].dentro=false; toast(t("n_out")+" "+hora(new Date()), fmtMin(yo.acumMin)+" "+t("hoy").toLowerCase()); pintarTodo(); };
+$("#pedir").onclick = ()=>{ const a=$("#fIni").value, b=$("#fFin").value || a; if(!a) return; solicitudes.push({n:"Carlos Méndez",f:a===b?a:`${a} → ${b}`,tipo:"t_"+$("#fTipo").value,estado:"pend"}); toast(t("n_req"), a===b?a:`${a} → ${b}`); pintarTodo(); };
+$("#abrirObra").onclick = ()=>{ obraAbierta=!obraAbierta; pintarSup(); };
+$("#mBtn").onclick = ()=>{ const mot=$("#mMot").value.trim(); if(!mot){ toast(t("falta_mot"),""); $("#mMot").focus(); return; } const p=cuadrilla.find(x=>x.n===$("#mTrab").value); if(p){ p.dentro=true; p.desde=hora(new Date()); } $("#mMot").value=""; toast(t("n_man"), `${p?p.n:""} · ${mot}`); pintarTodo(); };
+$("#csv").onclick = ()=>{ const filas=[["Worker","Regular","Overtime","Gross"],...cuadrilla.map(p=>[p.n,p.reg,p.ext,(p.reg*p.tarifa+p.ext*p.tarifa*1.5).toFixed(2)])]; const url=URL.createObjectURL(new Blob([filas.map(f=>f.join(",")).join("\n")],{type:"text/csv"})); const a=document.createElement("a"); a.href=url; a.download="paytrackster_periodo.csv"; a.click(); URL.revokeObjectURL(url); };
+document.querySelectorAll(".roles button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".roles button").forEach(x=>x.setAttribute("aria-pressed", x===b)); document.querySelectorAll(".vista").forEach(v=>v.classList.toggle("activa", v.id==="v-"+b.dataset.rol)); });
+document.querySelectorAll("nav.sub button").forEach(b=>b.onclick=()=>{ document.querySelectorAll("nav.sub button").forEach(x=>x.setAttribute("aria-pressed", x===b)); document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("activa", p.id==="p-"+b.dataset.p)); });
+$("#idioma").value = L; $("#idioma").onchange = e=>{ L = e.target.value; pintarTodo(); };
+pintarTodo(); setInterval(()=>{ if(yo.dentro) pintarTrab(); }, 30000);
+</script>
+</body>
+</html>
