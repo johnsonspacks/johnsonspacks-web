@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnsons Packs | Bilingual English–Spanish templates</title>
+<meta name="description" content="Excel and Google Sheets templates and printable forms in English and Spanish for contractors, crews, small businesses, landlords and families. Instant download.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="Johnsons Packs | Bilingual templates that make work easy">
+<meta property="og:description" content="Excel and Google Sheets templates and printable forms in English and Spanish. Instant download.">
+<meta property="og:image" content="img/p10.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --obra:#0A5C36;      /* brand green */
+  --obra-claro:#D7EADF;
+  --plano:#1D2840;     /* navy from the covers */
+  --papel:#EEF2F5;     /* blueprint paper */
+  --blanco:#FFFFFF;
+  --senal:#F2B705;     /* signal yellow */
+  --tinta:#1A1D21;
+  --gris:#5A6472;
+  --linea:#C9D2DB;
+  --ancho:72rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--tinta);background:var(--papel);font-size:1.0625rem;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--obra)}
+:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 1.25rem}
+
+/* language switch: hide the inactive language */
+html[data-lang="en"] [lang="es"]:not(.siempre),html[data-lang="es"] [lang="en"]:not(.siempre){display:none}
+
+/* header */
+.cabecera{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+.cabecera .envoltura{display:flex;align-items:center;gap:1.5rem;min-height:4.25rem}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--plano);font-weight:800;font-variation-settings:"wdth" 112;font-size:1.15rem}
+.marca img{width:2.4rem;height:2.4rem;border-radius:50%}
+.nav{display:flex;gap:1.25rem;margin-left:auto}
+.nav a{color:var(--plano);text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.idioma{display:flex;border:2px solid var(--plano);border-radius:.4rem;overflow:hidden}
+.idioma button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--plano);padding:.3rem .7rem;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--plano);color:var(--blanco)}
+
+/* hero: the bilingual pair is the memorable element */
+.portada{padding:4.5rem 0 3.5rem;background:var(--blanco);border-bottom:6px solid var(--obra)}
+.portada .envoltura{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.par{margin:0;line-height:1.02}
+.par .en{display:block;font-weight:800;font-variation-settings:"wdth" 118;font-size:clamp(2.4rem,5.6vw,4.4rem);color:var(--plano);letter-spacing:-.01em}
+.par .es{display:block;margin-top:.55rem;padding-top:.55rem;border-top:2px dashed var(--linea);font-weight:500;font-variation-settings:"wdth" 88;font-size:clamp(1.7rem,3.8vw,2.9rem);color:var(--obra)}
+.portada p.intro{max-width:34rem;color:var(--gris);font-size:1.15rem;margin:1.6rem 0 2rem}
+.botones{display:flex;flex-wrap:wrap;gap:.8rem}
+.boton{display:inline-block;font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.4rem;border:2px solid var(--obra)}
+.boton.principal{background:var(--obra);color:var(--blanco)}
+.boton.principal:hover{background:#08492B}
+.boton.segundo{color:var(--obra);background:transparent}
+.boton.segundo:hover{background:var(--obra-claro)}
+.muestra{position:relative;aspect-ratio:4/3.3}
+.muestra img{position:absolute;width:82%;border:1px solid var(--linea);box-shadow:0 18px 40px -18px rgba(29,40,64,.45)}
+.muestra img:first-child{top:0;left:0;transform:rotate(-3deg)}
+.muestra img:last-child{bottom:0;right:0;transform:rotate(2.5deg)}
+
+/* catalog */
+.seccion{padding:4rem 0}
+.seccion h2{font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(1.8rem,3.2vw,2.4rem);color:var(--plano);margin:0 0 .5rem}
+.seccion .bajada{color:var(--gris);max-width:40rem;margin:0 0 2.5rem}
+.grupo{margin-top:3rem}
+.grupo h3{font-size:1.35rem;font-weight:700;color:var(--obra);margin:0 0 .25rem;font-variation-settings:"wdth" 105}
+.grupo p.para{margin:0 0 1rem;color:var(--gris)}
+.lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--plano)}
+.producto{display:grid;grid-template-columns:11rem 1fr auto;gap:1.5rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--linea)}
+.producto img{width:11rem;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--linea);background:var(--blanco)}
+.producto h4{margin:0 0 .3rem;font-size:1.15rem;color:var(--plano)}
+.producto p{margin:0 0 .6rem;color:var(--gris);max-width:36rem}
+.formatos{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.formatos li{font-size:.8rem;font-weight:600;padding:.12rem .5rem;border-radius:.25rem;background:var(--papel);color:var(--plano);border:1px solid var(--linea)}
+.compra{text-align:right;min-width:9rem}
+.precio{display:block;font-weight:800;font-size:1.4rem;color:var(--tinta);font-variation-settings:"wdth" 110;margin-bottom:.4rem}
+.compra a{font-weight:700}
+
+/* how it works: a real sequence, so it is numbered */
+.pasos{background:var(--plano);color:var(--blanco)}
+.pasos h2{color:var(--blanco)}
+.pasos ol{list-style:none;counter-reset:paso;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:0;margin:2rem 0 0}
+.pasos li{counter-increment:paso;border-top:3px solid var(--senal);padding-top:1rem}
+.pasos li::before{content:counter(paso);display:block;font-weight:800;font-size:2.6rem;font-variation-settings:"wdth" 120;color:var(--senal);line-height:1}
+.pasos li strong{display:block;font-size:1.15rem;margin:.5rem 0 .3rem}
+.pasos li span{color:#C8D0DC}
+
+/* about */
+.nosotros .envoltura{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
+.nosotros blockquote{margin:0;font-size:1.35rem;line-height:1.4;color:var(--plano);font-weight:500;font-variation-settings:"wdth" 92;border-left:5px solid var(--obra);padding-left:1.25rem}
+.nosotros p{max-width:38rem}
+
+/* faq */
+.preguntas{background:var(--blanco)}
+details{border-bottom:1px solid var(--linea);padding:1rem 0;max-width:46rem}
+summary{cursor:pointer;font-weight:700;color:var(--plano);font-size:1.1rem}
+details p{margin:.6rem 0 0;color:var(--gris)}
+
+/* footer */
+.pie{background:var(--tinta);color:#C8CDD4;padding:2.5rem 0;font-size:.95rem}
+.pie .envoltura{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.pie a{color:var(--blanco)}
+.pie p{margin:.2rem 0}
+
+@media (max-width:820px){
+  .nav{display:none}
+  .portada{padding:2.5rem 0}
+  .portada .envoltura,.nosotros .envoltura{grid-template-columns:1fr;gap:2rem}
+  .producto{grid-template-columns:7rem 1fr;gap:1rem}
+  .producto img{width:7rem}
+  .compra{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:1rem}
+  .pasos ol{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#"><img src="img/logo.png" alt="">Johnsons Packs</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#templates"><span lang="en">Templates</span><span lang="es">Plantillas</span></a>
+      <a href="#how"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="es">Nosotros</span></a>
+      <a href="#faq"><span lang="en">Questions</span><span lang="es">Preguntas</span></a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="envoltura">
+    <div>
+      <h1 class="par">
+        <span class="en siempre" lang="en">Templates that make work easy.</span>
+        <span class="es siempre" lang="es">Plantillas que facilitan el trabajo.</span>
+      </h1>
+      <p class="intro">
+        <span lang="en">Excel and Google Sheets templates and printable forms, in English and Spanish, for contractors, crews, small businesses and families. Instant download.</span>
+        <span lang="es">Plantillas de Excel y Google Sheets y formularios para imprimir, en inglés y español, para contratistas, cuadrillas, pequeños negocios y familias. Descarga inmediata.</span>
+      </p>
+      <div class="botones">
+        <a class="boton principal" href="https://johnsonspacksgoods.etsy.com"><span lang="en">Shop on Etsy</span><span lang="es">Comprar en Etsy</span></a>
+        <a class="boton segundo" href="#templates"><span lang="en">See all templates</span><span lang="es">Ver todas las plantillas</span></a>
+      </div>
+    </div>
+    <div class="muestra" aria-hidden="true">
+      <img src="img/p10.webp" alt="" width="800" height="600">
+      <img src="img/p26.webp" alt="" width="800" height="600">
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="templates">
+  <div class="envoltura">
+    <h2><span lang="en">Templates</span><span lang="es">Plantillas</span></h2>
+    <p class="bajada">
+      <span lang="en">Every file comes in English and Spanish. Spreadsheets are tested with real numbers and work in Excel and Google Sheets; formulas are protected so they don't get erased by accident.</span>
+      <span lang="es">Cada archivo viene en inglés y en español. Las hojas de cálculo se prueban con números reales y funcionan en Excel y Google Sheets; las fórmulas están protegidas para que no se borren por accidente.</span>
+    </p>
+    <div id="catalogo"></div>
+  </div>
+</section>
+
+<section class="seccion pasos" id="how">
+  <div class="envoltura">
+    <h2><span lang="en">How it works</span><span lang="es">Cómo funciona</span></h2>
+    <ol>
+      <li><strong><span lang="en">Buy on Etsy</span><span lang="es">Compra en Etsy</span></strong>
+        <span><span lang="en">Pick a template and check out securely on Etsy.</span><span lang="es">Elige una plantilla y paga de forma segura en Etsy.</span></span></li>
+      <li><strong><span lang="en">Download the ZIP</span><span lang="es">Descarga el ZIP</span></strong>
+        <span><span lang="en">The files are ready right away in your Etsy purchases.</span><span lang="es">Los archivos están listos al momento en tus compras de Etsy.</span></span></li>
+      <li><strong><span lang="en">Open and fill in</span><span lang="es">Abre y llena</span></strong>
+        <span><span lang="en">Use Excel, or upload the .xlsx to Google Drive. Yellow cells are for your data.</span><span lang="es">Usa Excel, o sube el .xlsx a Google Drive. Las celdas amarillas son para tus datos.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion nosotros" id="about">
+  <div class="envoltura">
+    <blockquote>
+      <span lang="en">Good workers lose time with confusing paperwork. We make the forms both halves of the crew can read.</span>
+      <span lang="es">Los buenos trabajadores pierden tiempo con papeles confusos. Hacemos formularios que toda la cuadrilla puede leer.</span>
+    </blockquote>
+    <div>
+      <h2><span lang="en">About Johnsons Packs</span><span lang="es">Sobre Johnsons Packs</span></h2>
+      <p><span lang="en">Hi, I'm Francisco, founder of Johnsons Packs LLC in North Carolina. I've spent more than 30 years in the electrical industry, side by side with crews where half the team speaks English and half speaks Spanish.</span>
+         <span lang="es">Hola, soy Francisco, fundador de Johnsons Packs LLC en Carolina del Norte. Llevo más de 30 años en la industria eléctrica, trabajando con cuadrillas donde la mitad habla inglés y la otra mitad español.</span></p>
+      <p><span lang="en">So I make the tools I wished we had: invoices, estimates, timesheets, daily reports, punch lists, panel directories, safety signs and vocabulary cards, and now planners for home and family too.</span>
+         <span lang="es">Por eso hago las herramientas que me hubiera gustado tener: facturas, presupuestos, hojas de horas, reportes de obra, listas de pendientes, directorios de paneles, letreros de seguridad y tarjetas de vocabulario, y ahora también planificadores para el hogar y la familia.</span></p>
+      <p><span lang="en">AI tools help with layout and translation; I review and test every file myself.</span>
+         <span lang="es">Uso herramientas de IA para el diseño y la traducción; reviso y pruebo cada archivo yo mismo.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion preguntas" id="faq">
+  <div class="envoltura">
+    <h2><span lang="en">Questions</span><span lang="es">Preguntas</span></h2>
+    <details><summary><span lang="en">Do the spreadsheets work in Google Sheets?</span><span lang="es">¿Las hojas funcionan en Google Sheets?</span></summary>
+      <p><span lang="en">Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets. Every spreadsheet was tested there as well as in Excel.</span><span lang="es">Sí. Sube el archivo .xlsx a Google Drive y ábrelo con Google Sheets. Cada hoja se probó ahí y también en Excel.</span></p></details>
+    <details><summary><span lang="en">Is anything shipped to me?</span><span lang="es">¿Me envían algo por correo?</span></summary>
+      <p><span lang="en">No. These are digital downloads: you get the files right after purchase.</span><span lang="es">No. Son descargas digitales: recibes los archivos justo después de comprar.</span></p></details>
+    <details><summary><span lang="en">Do I get English and Spanish?</span><span lang="es">¿Recibo inglés y español?</span></summary>
+      <p><span lang="en">Yes. Each product includes both languages, so you can use the one you need or both.</span><span lang="es">Sí. Cada producto incluye los dos idiomas, para que uses el que necesites o ambos.</span></p></details>
+    <details><summary><span lang="en">Something doesn't work for my business. What can I do?</span><span lang="es">Algo no me funciona. ¿Qué hago?</span></summary>
+      <p><span lang="en">Send us a message through Etsy. We answer in English or Spanish.</span><span lang="es">Escríbenos por mensaje en Etsy. Respondemos en inglés o en español.</span></p></details>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div>
+      <p><strong>Johnsons Packs LLC</strong></p>
+      <p>North Carolina, USA</p>
+    </div>
+    <div>
+      <p><a href="https://johnsonspacksgoods.etsy.com">Etsy</a></p>
+      <p><a href="https://www.pinterest.com/johnsonspacks/">Pinterest</a></p>
+    </div>
+    <div>
+      <p>© 2026 Johnsons Packs LLC</p>
+      <p><span lang="en">Templates are planning tools, not financial or legal advice.</span><span lang="es">Las plantillas son herramientas de planificación, no asesoría financiera ni legal.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ETSY = id => "https://www.etsy.com/listing/" + id;
+const XS = ["Excel", "Google Sheets"], XSP = ["Excel", "Google Sheets", "PDF"], PDF = ["PDF"];
+const GRUPOS = [
+  { en: "For contractors and crews", es: "Para contratistas y cuadrillas",
+    pen: "Estimates, invoices, timesheets and jobsite forms.", pes: "Presupuestos, facturas, hojas de horas y formularios de obra.",
+    items: [
+      ["p10", 4645190966, 24.99, XSP, "Construction Forms Mega Bundle", "Paquete grande de formularios de obra", "Daily report, RFI, punch list, timesheet, work order and change order.", "Reporte diario, RFI, lista de pendientes, horas, orden de trabajo y orden de cambio."],
+      ["p11", 4645200003, 19.99, XS, "Electrical Contractor Bid Calculator", "Calculadora de presupuestos eléctricos", "Labor, materials, overhead and profit in one job estimate.", "Mano de obra, materiales, gastos generales y ganancia en un solo presupuesto."],
+      ["p09", 4645199729, 14.99, XSP, "Invoice and Contractor Forms Bundle", "Facturas y formularios para contratistas", "Invoice, estimate, work order, change order and receipt.", "Factura, presupuesto, orden de trabajo, orden de cambio y recibo."],
+      ["p06", 4645190520, 5.99, XSP, "Crew Timesheet and Payroll Calculator", "Hoja de horas y nómina de cuadrilla", "Weekly hours with overtime, plus printable timesheets.", "Horas semanales con tiempo extra y hojas para imprimir."],
+      ["p07", 4645190752, 4.99, XSP, "Daily Construction Report", "Reporte diario de obra", "Jobsite daily log as an Excel tracker and a printable form.", "Bitácora diaria de obra en Excel y en formulario para imprimir."],
+      ["p08", 4645191170, 4.99, XSP, "Construction Punch List", "Lista de pendientes de obra", "Track open items with percent complete during the walkthrough.", "Controla los pendientes con porcentaje de avance en la revisión."],
+      ["p15", 4645191738, 7.99, XS, "Three-Phase Panel Load Schedule", "Cuadro de cargas trifásico", "42-circuit panelboard schedule with load per phase and amps.", "Cuadro de 42 circuitos con carga por fase y amperios."],
+      ["p02", 4645186978, 3.99, XSP, "Breaker Panel Labels and Directory", "Etiquetas y directorio del panel", "Printable labels and an editable panel directory.", "Etiquetas para imprimir y directorio editable del panel."],
+      ["p04", 4645197213, 3.99, PDF, "Bilingual Electrical Safety Signs", "Letreros bilingües de seguridad eléctrica", "8 printable signs for the jobsite and the shop.", "8 letreros para imprimir para la obra y el taller."],
+      ["p05", 4645187856, 2.99, XSP, "Lockout Tagout Log", "Registro de bloqueo y etiquetado", "Printable record sheet and Excel log for maintenance shops.", "Hoja de registro para imprimir y bitácora en Excel para talleres."]
+    ]},
+  { en: "For small business and landlords", es: "Para pequeños negocios y propietarios",
+    pen: "Keep the numbers clear for 2027 and tax season.", pes: "Ten los números claros para 2027 y la temporada de impuestos.",
+    items: [
+      ["p23", 4645201749, 9.99, XS, "Bookkeeping Spreadsheet", "Contabilidad para tu negocio", "Income, expenses and net profit by month and for the year.", "Ingresos, gastos y ganancia neta por mes y por año."],
+      ["p14", 4645191362, 9.99, XS, "Rental Property Tracker", "Control de propiedades en renta", "Rent and expenses by property and by month.", "Rentas y gastos por propiedad y por mes."],
+      ["p22", 4645192196, 4.99, XSP, "Mileage Log", "Registro de millaje", "Business trips with monthly and yearly totals.", "Viajes de trabajo con totales por mes y por año."]
+    ]},
+  { en: "For home and family", es: "Para el hogar y la familia",
+    pen: "Plan the big things with less stress.", pes: "Planea lo importante con menos estrés.",
+    items: [
+      ["p26", 4645799165, 5.99, XSP, "Debt Payoff Planner", "Plan para pagar deudas", "Snowball and avalanche side by side, with your debt-free date.", "Bola de nieve y avalancha lado a lado, con tu fecha libre de deudas."],
+      ["p27", 4645800087, 8.99, XS, "Wedding Planner", "Planificador de boda", "Budget, guest list with RSVP, seating chart and vendors.", "Presupuesto, invitados con confirmación, mesas y proveedores."]
+    ]},
+  { en: "Learn jobsite English and Spanish", es: "Aprende inglés y español de obra",
+    pen: "Words and phrases crews use every day.", pes: "Palabras y frases que la cuadrilla usa todos los días.",
+    items: [
+      ["p21", 4645188050, 14.99, PDF, "Trades Vocabulary Bundle", "Paquete de vocabulario de oficios", "373 words and phrases: construction, plumbing, HVAC, carpentry, landscaping and cleaning.", "373 palabras y frases: construcción, plomería, HVAC, carpintería, jardinería y limpieza."],
+      ["p12", 4645187278, 5.99, PDF, "Construction Vocabulary Flashcards", "Tarjetas de vocabulario de obra", "128 jobsite words and phrases as printable cards.", "128 palabras y frases de obra en tarjetas para imprimir."]
+    ]}
+];
+const el = (t, a = {}, ...h) => { const e = document.createElement(t); Object.assign(e, a); h.forEach(x => e.append(x)); return e; };
+const bi = (en, es) => [el("span", { lang: "en", textContent: en }), el("span", { lang: "es", textContent: es })];
+const cat = document.getElementById("catalogo");
+for (const g of GRUPOS) {
+  const ul = el("ul", { className: "lista" });
+  for (const [img, id, precio, fmts, nen, nes, den, des] of g.items) {
+    const li = el("li", { className: "producto" },
+      el("img", { src: `img/${img}.webp`, alt: "", width: 800, height: 600, loading: "lazy" }),
+      el("div", {}, el("h4", {}, ...bi(nen, nes)), el("p", {}, ...bi(den, des)),
+        el("ul", { className: "formatos" }, ...fmts.map(f => el("li", { textContent: f })))),
+      el("div", { className: "compra" }, el("span", { className: "precio", textContent: "$" + precio.toFixed(2) }),
+        el("a", { href: ETSY(id) }, ...bi("View on Etsy", "Ver en Etsy"))));
+    ul.append(li);
+  }
+  cat.append(el("div", { className: "grupo" }, el("h3", {}, ...bi(g.en, g.es)), el("p", { className: "para" }, ...bi(g.pen, g.pes)), ul));
+}
+const raiz = document.documentElement;
+function idioma(l) {
+  raiz.dataset.lang = l; raiz.lang = l;
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
+  try { localStorage.setItem("jp-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => idioma(b.dataset.set)));
+let guardado = null; try { guardado = localStorage.getItem("jp-lang"); } catch (e) {}
+idioma(guardado || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en"));
+</script>
+</body>
+</html>
